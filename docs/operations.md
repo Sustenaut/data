@@ -138,13 +138,14 @@ project or a rebuild:
    `github` provider then admits main's runs) and to `terraform_stacks`
    (account `terraform-data`, owner id 343693649, repository id
    1467291589), and makes the accounts and custom roles above.
-2. Make the [GitHub environment](https://github.com/Sustenaut/data/settings/environments) `terraform`, limited to main, with the secret
-   `BWS_ACCESS_TOKEN` (a read-only Bitwarden machine account's token), and
+2. Make the [GitHub environment](https://github.com/Sustenaut/data/settings/environments) `terraform`, limited to main, and
    set `TERRAFORM_CI=on`.
 3. Put the secrets' values in Bitwarden under their names: the team client's
    secret as `data-oidc-client-secret`, and a cookie key as
    `data-cookie-secret` (`openssl rand -base64 32 | tr -d '\n' | tr --
-   '+/' '-_'`).
+   '+/' '-_'`). Then, from a laptop, `./pubsec ci-values` sends the two to the
+   environment as `PUBSEC_VALUES`; send them again after changing one
+   (`./pubsec ci-values --check` says when).
 4. Register the site on the team client with Sustenaut/auth's
    [`register-app.py`](https://github.com/Sustenaut/auth/blob/main/register-app.py). It runs on the k3s server, which keeps the client, so
    from a clone of Sustenaut/auth:
