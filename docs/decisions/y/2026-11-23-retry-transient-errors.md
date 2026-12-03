@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Retry passing network errors three times
+context: [ingest]
 adr: [0004]
 plan: []
 pr: [6]

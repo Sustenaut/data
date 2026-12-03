@@ -9,6 +9,7 @@ linked to the ADRs that expand on it and the plans written before building.
 | [`y/`](y/) | one Y-statement per file, `YYYY-MM-DD-slug.md` |
 | [`adr/`](adr/) | architecture decision records in [MADR](https://adr.github.io/madr/) form, `NNNN-slug.md`: the context, options and consequences several statements share |
 | [`plans/`](plans/) | the implementation plans written before building |
+| [`contexts.md`](contexts.md) | the contexts a statement can name: `ingest`, `app`, `infra` and the rest |
 | [`TIMELINE.md`](TIMELINE.md) | all statements by date, then by ADR; written by [`bin/decisions`](../../bin/decisions), never by hand |
 
 Why this format: [ADR 0001](adr/0001-record-decisions-as-y-statements.md).
@@ -24,6 +25,7 @@ for the choice your change makes, even a small one:
 ---
 date: 2026-12-04
 title: A short name for the choice
+context: [ingest]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [52]
@@ -36,8 +38,10 @@ we decided for <the option chosen> and neglected <the options not chosen>,
 to achieve <the benefit>, accepting <the cost or downside>.
 ```
 
-- `date`, `title`, `adr` and `decided-by` are required. `date` matches the
-  file name.
+- `date`, `title`, `context`, `adr` and `decided-by` are required. `date`
+  matches the file name.
+- `context` lists one or more areas from [`contexts.md`](contexts.md). Add
+  a new one there, in the same pull request, if none fits.
 - `adr` lists one or more ADR numbers. If no ADR fits, add one to `adr/`
   (copy the shape of an existing one) in the same pull request.
 - `plan` lists plans in `plans/` by file name, without `.md`. Optional.
@@ -58,3 +62,26 @@ bin/decisions check       # what CI checks
 
 To change a past decision, don't edit its statement: add a new one that
 supersedes it, and update the ADR's status.
+
+## Tests that encode a decision
+
+Tag a Gherkin feature, rule or scenario with the ADRs it encodes:
+
+```gherkin
+@adr-0003 @adr-0005
+Feature: Stage 4, parse: each results file into canonical auction rows
+
+  @adr-0017
+  Scenario Outline: A corrections file must be a YAML file inside the working directory
+```
+
+A scenario carries its feature's tags. `bin/decisions check` fails on a tag
+that names no ADR, or an ADR whose status is superseded, deprecated or
+rejected: change the test, or retag it with the ADR that replaced it. The
+timeline lists each ADR's features under *Tested by*, and the guard prints
+the scenarios tagged with each ADR a new statement links, as the tests to
+review. `bin/decisions tests 0005` lists them; `pytest -m adr-0005` (from
+`tests/`) runs them.
+
+Tag with ADRs, not Y-statements: an ADR is the lasting rule a test checks,
+while statements pile up and never change.

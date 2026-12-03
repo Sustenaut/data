@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: One preview account; staging owns data, branch reads it
+context: [infra, security]
 adr: [0010]
 plan: [2026-11-24-deploy-environments]
 pr: [35]

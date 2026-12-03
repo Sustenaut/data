@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Gate on mypy, report with ty, then choose
+context: [ci, process]
 adr: [0014]
 plan: [2026-11-24-python-standards-rollout]
 pr: [43]

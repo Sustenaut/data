@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Link every name in the docs to where it is changed
+context: [docs]
 adr: [0012]
 plan: []
 pr: [40]

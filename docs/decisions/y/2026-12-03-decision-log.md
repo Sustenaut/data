@@ -1,6 +1,7 @@
 ---
 date: 2026-12-03
 title: Record every decision as a Y-statement linked to ADRs
+context: [process, docs]
 adr: [0001]
 plan: [2026-12-03-decision-log]
 pr: [45]

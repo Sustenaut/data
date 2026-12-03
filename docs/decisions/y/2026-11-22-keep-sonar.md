@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Keep SonarQube in the merge gate
+context: [ci, security]
 adr: [0016]
 plan: []
 pr: [1]

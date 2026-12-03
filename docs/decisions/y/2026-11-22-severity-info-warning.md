@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Two note severities: info and warning
+context: [data-quality]
 adr: [0006]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [1]

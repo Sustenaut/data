@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: A command that finds a stage's newest output
+context: [ingest]
 adr: [0003]
 plan: []
 pr: [6]

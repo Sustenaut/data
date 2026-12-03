@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Give Streamlit Sustenaut's theme, dark mode included
+context: [app]
 adr: [0015]
 plan: [2026-11-23-go-auctions-app]
 pr: [18, 19, 20]

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Name the product data
+context: [process]
 adr: [0012]
 plan: []
 pr: []

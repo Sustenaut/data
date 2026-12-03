@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Scope the Terraform account to data's own resources
+context: [infra, security]
 adr: [0008]
 plan: []
 pr: [7]

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Each run-log row carries its own provenance
+context: [ingest, infra]
 adr: [0006]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [6, 12]

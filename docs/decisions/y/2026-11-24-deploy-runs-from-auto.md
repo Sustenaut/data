@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Run the pipeline from the first changed stage after each deploy
+context: [infra, ingest]
 adr: [0011]
 plan: []
 pr: [23]

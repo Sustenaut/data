@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Secrets from Bitwarden, written to Secret Manager write-only
+context: [security, infra]
 adr: [0009]
 plan: []
 pr: [15, 16]

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Write each data note once and copy it, never recompute it
+context: [data-quality]
 adr: [0006]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [1, 5, 7]

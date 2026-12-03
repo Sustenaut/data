@@ -1,3 +1,4 @@
+@adr-0003 @adr-0004
 Feature: Running a pipeline's stages
   `data run` runs a pipeline's stages in order. Each stage is the same
   runner with one pinned, versioned parser, and keeps its outputs in the
@@ -63,6 +64,7 @@ Feature: Running a pipeline's stages
     And the run log's final row for "upper" in run "r2" has "items_failed" equal to "1"
     And the run log's final row for "upper" in run "r2" has "items.2.error_message" equal to "c.txt asks to fail"
 
+  @adr-0006
   Scenario Outline: A failure says where the run was started, so its logs can be found
     Given the environment sets "GITHUB_RUN_ID" to "<run id>"
     And the environment sets "GITHUB_REPOSITORY" to "Sustenaut/data"
@@ -78,6 +80,7 @@ Feature: Running a pipeline's stages
       | 123    | data-ingest | data-ingest-x7k2p | Started by https://github.com/Sustenaut/data/actions/runs/123.         |
       |        | data-ingest | data-ingest-x7k2p | Cloud Run execution data-ingest-x7k2p of job data-ingest.           |
 
+  @adr-0011
   Scenario: A bumped parser version runs from its stage and keeps the old outputs
     Given I ran "data run pipeline.yaml --run-id r1"
     And the file "pipeline.yaml" now pins "testing-upper@2.0.0"
@@ -106,6 +109,7 @@ Feature: Running a pipeline's stages
       BETA
       """
 
+  @adr-0011
   Scenario: --from auto runs nothing when every stage is up to date
     Given I ran "data run pipeline.yaml --run-id r1"
     When I run "data run pipeline.yaml --from auto"
@@ -123,6 +127,7 @@ Feature: Running a pipeline's stages
     Then the exit code is 2
     And stderr mentions "testing-upper has no version 9.9.9; it has 1.0.0, 2.0.0"
 
+  @adr-0017
   Scenario: A pipeline file outside the working directory is refused
     When I run "data run ../pipeline.yaml"
     Then the exit code is 2

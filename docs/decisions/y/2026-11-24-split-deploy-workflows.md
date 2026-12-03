@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Each deploy workflow deploys only its own part
+context: [infra]
 adr: [0011, 0010]
 plan: [2026-11-24-deploy-environments]
 pr: [37, 39]

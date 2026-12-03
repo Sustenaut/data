@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Adopt half-made resources instead of replacing them
+context: [infra]
 adr: [0008]
 plan: []
 pr: [9, 10, 11]

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Check every file's 48 segments and their order
+context: [data-quality]
 adr: [0005]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [4]

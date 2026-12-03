@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Download everything, then select in a stage of its own
+context: [ingest]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [3, 4]

@@ -40,7 +40,9 @@ conventions table.
   [`docs/decisions/y/`](decisions/y/) for the choice it makes, linked to an
   ADR (add one if none fits), then runs `make decisions`. CI fails without
   one. Read the [timeline](decisions/TIMELINE.md) and the ADRs a change
-  touches before proposing an option they already rejected.
+  touches before proposing an option they already rejected. Tag new
+  scenarios with the ADRs they encode (`@adr-NNNN`), and when a statement
+  changes an ADR, review the scenarios `bin/decisions tests NNNN` lists.
 - **Mark temporary code** `DEBUG(#N)` with an open issue that says when it
   goes. CI fails once that issue closes.
 - **Never edit what pubrules manages** ([`AGENTS.md`](../AGENTS.md), the CI workflows,

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Enforce Python style with Ruff through pubrules
+context: [ci, process]
 adr: [0014]
 plan: [2026-11-24-python-standards-rollout]
 pr: [41, 42]

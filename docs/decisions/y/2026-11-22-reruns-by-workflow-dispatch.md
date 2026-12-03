@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Re-run stages from a workflow, not a page
+context: [ingest, infra]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [7]

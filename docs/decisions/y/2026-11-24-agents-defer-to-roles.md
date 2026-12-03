@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Agents serve the roles and defer their decisions
+context: [docs, process]
 adr: [0012]
 plan: []
 pr: [28]

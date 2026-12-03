@@ -38,6 +38,7 @@ def write_statement(repo, name, broken=""):
     fields = {
         "date": date,
         "title": name[11:].replace("-", " ").capitalize(),
+        "context": "[ingest]",
         "adr": "[0001]",
         "plan": "[first-plan]",
         "pr": "[1]",
@@ -46,6 +47,10 @@ def write_statement(repo, name, broken=""):
     body = STATEMENT
     if broken.startswith("without an ADR"):
         del fields["adr"]
+    elif broken.startswith("without a context"):
+        del fields["context"]
+    elif broken.startswith("in the context "):
+        fields["context"] = f"[{broken.split()[-1]}]"
     elif broken.startswith("without "):
         body = body.replace(broken.split('"')[1], "and then")
     elif broken.startswith("linking ADR "):
@@ -60,13 +65,15 @@ def write_statement(repo, name, broken=""):
     (repo / "docs/decisions/y" / f"{name}.md").write_text(f"---\n{front}\n---\n\n{body}\n")
 
 
-@given(parsers.parse("a decision log with ADR 0001 and the plan {plan}"))
-def decision_log(repo, plan):
+@given(parsers.parse("a decision log with ADR 0001, the plan {plan} and the context {context}"))
+def decision_log(repo, plan, context):
     root = repo / "docs/decisions"
     for folder in ("y", "adr", "plans"):
         (root / folder).mkdir(parents=True)
-    (root / "adr/0001-a-choice.md").write_text("# A choice\n")
+    (repo / "tests/features").mkdir(parents=True)
+    (root / "adr/0001-a-choice.md").write_text("---\nstatus: accepted\n---\n\n# A choice\n")
     (root / f"plans/{plan}.md").write_text("# The first plan\n")
+    (root / "contexts.md").write_text(f"# Contexts\n\n- `{context}`: the {context} code\n")
     (repo / "code.py").write_text("x = 1\n")
 
 
@@ -94,6 +101,25 @@ def pull_request(repo, change):
         write_statement(repo, change.split()[-1])
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "change")
+
+
+@given("ADR 0001 as it is")
+def adr_as_it_is():
+    pass
+
+
+@given("ADR 0001 superseded")
+def adr_superseded(repo):
+    (repo / "docs/decisions/adr/0001-a-choice.md").write_text(
+        "---\nstatus: superseded by ADR 0002\n---\n\n# A choice\n"
+    )
+
+
+@given(parsers.parse('a feature tagged {tag} with the scenario "{name}"'))
+def tagged_feature(repo, tag, name):
+    (repo / "tests/features/pick.feature").write_text(
+        f"{tag}\nFeature: Picking\n\n  Scenario: {name}\n    When x is picked\n"
+    )
 
 
 @given("the timeline is written")
@@ -133,3 +159,28 @@ def lists(repo, title, date, plan):
     assert f"[{title}](y/{date}-" in day
     assert "(adr/0001-a-choice.md)" in day
     assert f"(plans/{plan}.md)" in day
+
+
+@then(parsers.parse('the timeline lists "{title}" under the context {context}'))
+def lists_context(repo, title, context):
+    text = (repo / "docs/decisions/TIMELINE.md").read_text()
+    section = text.split(f"### {context}\n", 1)[1].split("\n## ", 1)[0]
+    assert f"[{title}](y/" in section
+
+
+@then(parsers.parse("the timeline says ADR 0001 is tested by {count:d} scenario"))
+def says_encoded_by(repo, count):
+    text = (repo / "docs/decisions/TIMELINE.md").read_text()
+    assert f"*Tested by* [pick.feature](../../tests/features/pick.feature) ({count} scenario)" in text
+
+
+@then(parsers.parse('the scenarios tagged with ADR 0001 are "{name}"'))
+def listed_tests(repo, name):
+    done = run(repo, "tests", "0001")
+    assert done.stdout == f"tests/features/pick.feature: {name}\n", done.stdout
+
+
+@then(parsers.parse('the guard lists "{name}" under ADR 0001'))
+def guard_lists(result, name):
+    after = result.stdout.split("ADR 0001: 1 scenario(s) encode it", 1)[1]
+    assert f"tests/features/pick.feature: {name}" in after

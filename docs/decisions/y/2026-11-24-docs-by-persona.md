@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Write the docs for five personas, one of them an agent
+context: [docs]
 adr: [0012]
 plan: []
 pr: [28]

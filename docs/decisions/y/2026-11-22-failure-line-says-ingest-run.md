@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Generic code says ingest run, with the context to act
+context: [ingest]
 adr: [0004]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [3]

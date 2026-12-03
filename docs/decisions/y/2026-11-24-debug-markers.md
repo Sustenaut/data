@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Tie temporary code to an open issue
+context: [ci, process]
 adr: [0013]
 plan: []
 pr: [25]

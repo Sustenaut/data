@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Fail a stage when any item fails, and publish nothing
+context: [ingest, data-quality]
 adr: [0004]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [3]

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Use the standard library where the plan named libraries
+context: [ingest, process]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [1, 2, 6]

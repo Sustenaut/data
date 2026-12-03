@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Store outputs once by content hash
+context: [ingest]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [3]

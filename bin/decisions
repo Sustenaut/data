@@ -3,14 +3,18 @@
 
 Every choice is a Y-statement, one file in docs/decisions/y/ named
 YYYY-MM-DD-slug.md, linked to one or more ADRs in docs/decisions/adr/ and to
-the plans in docs/decisions/plans/ it came from. TIMELINE.md lists them all
-and is written by this script.
+the plans in docs/decisions/plans/ it came from, and naming its contexts
+from docs/decisions/contexts.md. Gherkin features and scenarios tagged
+@adr-NNNN encode an ADR. TIMELINE.md lists it all and is written by this
+script.
 
   bin/decisions timeline          write docs/decisions/TIMELINE.md
   bin/decisions check             fail on a malformed statement, a broken
                                   link or a stale TIMELINE.md
   bin/decisions require-new BASE  fail unless the commits since BASE add a
-                                  Y-statement (the guard every PR runs)
+                                  Y-statement (the guard every PR runs), and
+                                  list the scenarios tagged with its ADRs
+  bin/decisions tests NNNN        list the scenarios tagged @adr-NNNN
 
 Only the standard library, so CI needs no setup to run it.
 """
@@ -22,8 +26,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get("DECISIONS_ROOT", "docs/decisions"))
-FIELDS = ("date", "title", "adr", "plan", "pr", "decided-by", "tags", "reconstructed")
-REQUIRED = ("date", "title", "adr", "decided-by")
+FEATURES = Path(os.environ.get("DECISIONS_FEATURES", "tests/features"))
+FIELDS = ("date", "title", "context", "adr", "plan", "pr", "decided-by", "tags", "reconstructed")
+REQUIRED = ("date", "title", "context", "adr", "decided-by")
+LISTS = ("context", "adr", "plan", "pr", "tags")
+# An ADR in one of these states should no longer have tests that encode it.
+RETIRED = ("superseded", "deprecated", "rejected")
+ADR_TAG = re.compile(r"@adr-(\S+)")
+KEYWORD = re.compile(r"^\s*(Feature|Rule|Scenario Outline|Scenario|Example|Scenario Template):\s*(.*)")
 # The six parts of a Y-statement, in the order they must appear.
 PARTS = ("In the context of", "facing", "we decided for", "and neglected", "to achieve", "accepting")
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9]+(-[a-z0-9]+)*\.md$")
@@ -47,6 +57,64 @@ def front_matter(path):
         else:
             fields[key] = value
     return fields, " ".join(body.split())
+
+
+def contexts():
+    """The contexts contexts.md lists, as `- `name`: what it covers` lines."""
+    path = ROOT / "contexts.md"
+    if not path.exists():
+        return {}
+    found = re.findall(r"^- `([a-z0-9-]+)`: (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
+    return dict(found)
+
+
+def adr_status(path):
+    try:
+        return front_matter(path)[0].get("status", "")
+    except ValueError:
+        return ""
+
+
+def scenarios():
+    """(feature file, scenario name, ADR numbers its tags or its feature's name), in file order."""
+    for path in sorted(FEATURES.glob("**/*.feature")):
+        pending, feature_tags, rule_tags = set(), set(), set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith("@"):
+                pending |= set(ADR_TAG.findall(stripped))
+                continue
+            keyword = KEYWORD.match(line)
+            if not keyword:
+                continue
+            kind, name = keyword.groups()
+            if kind == "Feature":
+                feature_tags = pending
+            elif kind == "Rule":
+                rule_tags = pending
+            else:
+                yield path, name, sorted(feature_tags | rule_tags | pending)
+            pending = set()
+
+
+def tagged(number):
+    return [(path, name) for path, name, adrs in scenarios() if number in adrs]
+
+
+def test_problems():
+    """Tags that name no ADR, or an ADR that no longer holds."""
+    found = []
+    for path, name, adrs in scenarios():
+        for number in adrs:
+            adr = find("adr", number) if re.fullmatch(r"\d{4}", number) else None
+            if not adr:
+                found.append(f"{path}: “{name}” is tagged @adr-{number}, which is not in {ROOT / 'adr'}")
+            elif adr_status(adr).startswith(RETIRED):
+                found.append(
+                    f"{path}: “{name}” is tagged @adr-{number}, which is {adr_status(adr)}: "
+                    "change the test, or tag it with the ADR that replaced it"
+                )
+    return found
 
 
 def heading(path):
@@ -73,10 +141,12 @@ def problems(path, fields, body):
     found += [f"`{key}` is not a field ({', '.join(FIELDS)})" for key in fields if key not in FIELDS]
     if named and fields.get("date") and fields["date"] != named.group(1):
         found.append(f"`date` {fields['date']} differs from the file name's")
+    found += [f"`{key}` must be a list: [a, b]" for key in LISTS if key in fields and not isinstance(fields[key], list)]
+    known = contexts()
     found += [
-        f"`{key}` must be a list: [a, b]"
-        for key in ("adr", "plan", "pr", "tags")
-        if key in fields and not isinstance(fields[key], list)
+        f"context {name} is not in {ROOT / 'contexts.md'} ({', '.join(known) or 'none listed'})"
+        for name in fields.get("context") or []
+        if name not in known
     ]
     found += [
         f"ADR {adr} is not in {ROOT / 'adr'}"
@@ -135,6 +205,7 @@ def timeline():
             links += [f"[plan: {heading(find('plans', p))}](plans/{p}.md)" for p in fields.get("plan", [])]
             links += [f"[#{n}]({REPO_URL}/pull/{n})" for n in fields.get("pr", [])]
             notes = [f"decided by {fields['decided-by']}"]
+            notes += [f"[{c}](#context-{c})" for c in fields["context"]]
             notes += [f"`{t}`" for t in fields.get("tags", [])]
             if fields.get("reconstructed") == "true":
                 notes.append("*reconstructed*")
@@ -146,13 +217,27 @@ def timeline():
                 f"{' · '.join(links)} — {', '.join(notes)}",
                 "",
             ]
+    oldest = sorted(rows, key=lambda r: (r[1]["date"], r[0].name))
+    lines += ["## By context", ""]
+    for name, covers in contexts().items():
+        lines += [f'<a id="context-{name}"></a>', f"### {name}", "", f"{covers[:1].upper()}{covers[1:]}.", ""]
+        lines += [f"- {f['date']} [{f['title']}](y/{p.name})" for p, f, _ in oldest if name in f["context"]]
+        lines.append("")
     lines += ["## By ADR", ""]
+    tests = list(scenarios())
     for adr in sorted((ROOT / "adr").glob("[0-9][0-9][0-9][0-9]-*.md")):
         number = adr.name[:4]
         lines.append(f"- [ADR {number}: {heading(adr)}](adr/{adr.name})")
-        for path, fields, _ in sorted(rows, key=lambda r: (r[1]["date"], r[0].name)):
-            if number in fields["adr"]:
-                lines.append(f"  - {fields['date']} [{fields['title']}](y/{path.name})")
+        lines += [f"  - {f['date']} [{f['title']}](y/{p.name})" for p, f, _ in oldest if number in f["adr"]]
+        files = {}
+        for path, _, adrs in tests:
+            if number in adrs:
+                files[path] = files.get(path, 0) + 1
+        if files:
+            encoded = ", ".join(
+                f"[{p.name}]({os.path.relpath(p, ROOT)}) ({n} scenario{'s' * (n > 1)})" for p, n in files.items()
+            )
+            lines.append(f"  - *Tested by* {encoded}")
     return "\n".join(lines) + "\n"
 
 
@@ -162,6 +247,9 @@ def check():
         for problem in problems:
             print(f"{path}: {problem}", file=sys.stderr)
             failed += 1
+    for problem in test_problems():
+        print(problem, file=sys.stderr)
+        failed += 1
     target = ROOT / "TIMELINE.md"
     if failed == 0 and (not target.exists() or target.read_text(encoding="utf-8") != timeline()):
         print(f"{target} is out of date: run bin/decisions timeline", file=sys.stderr)
@@ -189,6 +277,13 @@ def require_new(base):
         )
         return 1
     print("decisions: new statements: " + ", ".join(changed))
+    for added in changed:
+        fields, _ = front_matter(Path(added))
+        for number in fields.get("adr") or []:
+            found = tagged(number)
+            print(f"\nADR {number}: {len(found)} scenario(s) encode it; check they still hold:")
+            for path, name in found:
+                print(f"  {path}: {name}")
     return 0
 
 
@@ -204,6 +299,10 @@ def main(argv):
         return check()
     if argv[:1] == ["require-new"] and len(argv) == 2:
         return require_new(argv[1])
+    if argv[:1] == ["tests"] and len(argv) == 2:
+        for path, name in tagged(argv[1]):
+            print(f"{path}: {name}")
+        return 0
     print(__doc__.strip(), file=sys.stderr)
     return 2
 

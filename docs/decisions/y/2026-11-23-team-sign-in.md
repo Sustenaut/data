@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Sign in with the team realm, not IAP
+context: [app, security]
 adr: [0009]
 plan: [2026-11-23-go-auctions-app]
 pr: [14]

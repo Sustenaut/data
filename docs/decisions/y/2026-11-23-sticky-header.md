@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Keep the header and filters title in place with a style rule
+context: [app]
 adr: [0015]
 plan: [2026-11-23-go-auctions-app]
 pr: [21, 23]

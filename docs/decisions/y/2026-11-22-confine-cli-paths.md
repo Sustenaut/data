@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Confine the command's paths to the working directory
+context: [ingest, security]
 adr: [0017]
 plan: []
 pr: [1, 4, 13]

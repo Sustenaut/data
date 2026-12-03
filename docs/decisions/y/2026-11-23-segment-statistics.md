@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Build the app's statistics from region segments
+context: [app, data-quality]
 adr: [0015]
 plan: [2026-11-23-go-auctions-app]
 pr: [13]

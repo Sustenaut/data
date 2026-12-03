@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Run CI on GitHub's runners once the repository is public
+context: [ci, security]
 adr: [0016]
 plan: []
 pr: [30]

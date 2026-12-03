@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Pin every action by commit, defer a mirror
+context: [ci, security]
 adr: [0016]
 plan: []
 pr: [7]

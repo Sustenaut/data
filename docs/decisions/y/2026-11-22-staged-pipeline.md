@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Ingest in stages with a generic runner and versioned parsers
+context: [ingest]
 adr: [0003]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [1]

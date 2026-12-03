@@ -1,6 +1,7 @@
 ---
 date: 2026-11-23
 title: Draw the map from a bundled GeoJSON
+context: [app]
 adr: [0015]
 plan: [2026-11-23-go-auctions-app]
 pr: [19]

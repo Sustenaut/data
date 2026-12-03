@@ -72,6 +72,18 @@ It is a hand-written workflow, like debug markers, because pubrules writes
 as required. Once it has proved itself here, it moves into pubrules so
 every Sustenaut repository runs it.
 
+### Contexts and tests
+
+Each statement names its areas in a `context:` field, from the list in
+[contexts.md](../contexts.md), so the log can be read by area without
+relying on wording. Gherkin features and scenarios carry `@adr-NNNN` tags
+for the ADRs they encode. The check fails on a tag naming a missing or
+retired ADR, the timeline lists each ADR's tests, and the guard prints the
+tagged scenarios for every ADR a new statement links. Tests link to ADRs,
+not statements: ADRs are few and lasting, statements accumulate. The guard
+doesn't fail a PR because tagged tests didn't change; whether they should is
+a reviewer's judgement.
+
 ## More Information
 
 - Y-statements: Zdun et al., "Sustainable Architectural Design Decisions",

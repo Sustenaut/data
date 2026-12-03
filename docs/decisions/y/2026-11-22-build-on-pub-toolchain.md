@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Build on the pub* toolchain
+context: [ci, process]
 adr: [0002]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [1]

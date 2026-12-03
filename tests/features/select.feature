@@ -1,3 +1,4 @@
+@adr-0003
 Feature: Stage 3, select: the monthly GO Global Results files, once each
   The select stage keeps the files that hold one auction's results each,
   named like EEX names them, whether they came loose or from an archive. A

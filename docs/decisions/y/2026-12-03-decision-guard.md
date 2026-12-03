@@ -1,6 +1,7 @@
 ---
 date: 2026-12-03
 title: Require a new Y-statement on every pull request
+context: [ci, process]
 adr: [0001]
 plan: [2026-12-03-decision-log]
 pr: [45]

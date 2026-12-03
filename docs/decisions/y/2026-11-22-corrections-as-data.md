@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Correct EEX's mistakes in a data file with evidence
+context: [data-quality]
 adr: [0005]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [4]

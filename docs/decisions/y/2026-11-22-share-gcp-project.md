@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Share the sustenaut GCP project for now
+context: [infra]
 adr: [0008]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [7]

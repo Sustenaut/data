@@ -1,6 +1,7 @@
 ---
 date: 2026-11-22
 title: Publish a DuckDB file instead of a query service
+context: [app, infra]
 adr: [0007]
 plan: [2026-11-22-ingest-pipeline-design]
 pr: [5, 13]

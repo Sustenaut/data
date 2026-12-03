@@ -1,6 +1,7 @@
 ---
 date: 2026-11-24
 title: Deploy to staging and branch by pull-request label
+context: [infra]
 adr: [0010]
 plan: [2026-11-24-deploy-environments]
 pr: [35]
