@@ -3,7 +3,7 @@ date: 2026-12-03
 title: Record every decision as a Y-statement linked to ADRs
 adr: [0001]
 plan: [2026-12-03-decision-log]
-pr: []
+pr: [45]
 decided-by: David
 tags: [agent-experience]
 ---

@@ -3,7 +3,7 @@ date: 2026-12-03
 title: Require a new Y-statement on every pull request
 adr: [0001]
 plan: [2026-12-03-decision-log]
-pr: []
+pr: [45]
 decided-by: David
 tags: [agent-experience]
 ---

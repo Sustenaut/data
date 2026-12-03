@@ -13,13 +13,13 @@ and chat threads of the time. See [README.md](README.md) for the format.
 
 In the context of a project built quickly through chats with an agent, facing reasons that lived only in those chats, we decided for a timeline of Y-statements, one file each, linked to MADR-style ADRs and to the plans written before building, and neglected full ADRs per choice or PR descriptions alone, to achieve a history engineers and new agent sessions can read and discuss, accepting that the backfill was reconstructed after the fact and says so.
 
-[ADR 0001](adr/0001-record-decisions-as-y-statements.md) · [plan: The decision log: plan](plans/2026-12-03-decision-log.md) — decided by David, `agent-experience`
+[ADR 0001](adr/0001-record-decisions-as-y-statements.md) · [plan: The decision log: plan](plans/2026-12-03-decision-log.md) · [#45](https://github.com/Sustenaut/data/pull/45) — decided by David, `agent-experience`
 
 ### [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
 
 In the context of a decision log that is only useful if kept, facing a habit that fades without a check, we decided for a required CI check that fails a pull request adding no valid Y-statement, with no exemptions, built here first and then moved into pubrules for every repository, and neglected a reminder or a PR template, to achieve a reason recorded with every change, accepting a short statement even for small PRs.
 
-[ADR 0001](adr/0001-record-decisions-as-y-statements.md) · [plan: The decision log: plan](plans/2026-12-03-decision-log.md) — decided by David, `agent-experience`
+[ADR 0001](adr/0001-record-decisions-as-y-statements.md) · [plan: The decision log: plan](plans/2026-12-03-decision-log.md) · [#45](https://github.com/Sustenaut/data/pull/45) — decided by David, `agent-experience`
 
 ## 2026-12-01
 
