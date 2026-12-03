@@ -1,0 +1,60 @@
+# Decision log
+
+Why data is built the way it is. Start with **[TIMELINE.md](TIMELINE.md)**:
+every product choice as a one-paragraph Y-statement, newest first, each
+linked to the ADRs that expand on it and the plans written before building.
+
+| Folder | What is in it |
+| --- | --- |
+| [`y/`](y/) | one Y-statement per file, `YYYY-MM-DD-slug.md` |
+| [`adr/`](adr/) | architecture decision records in [MADR](https://adr.github.io/madr/) form, `NNNN-slug.md`: the context, options and consequences several statements share |
+| [`plans/`](plans/) | the implementation plans written before building |
+| [`TIMELINE.md`](TIMELINE.md) | all statements by date, then by ADR; written by [`bin/decisions`](../../bin/decisions), never by hand |
+
+Why this format: [ADR 0001](adr/0001-record-decisions-as-y-statements.md).
+Statements dated before 2026-12-03 were reconstructed afterwards from pull
+requests, plans and chat threads, and are marked so.
+
+## Add a decision with every pull request
+
+CI fails a pull request that adds no file to `y/` (no exemptions). Write one
+for the choice your change makes, even a small one:
+
+```markdown
+---
+date: 2026-12-04
+title: A short name for the choice
+adr: [0003]
+plan: [2026-11-22-ingest-pipeline-design]
+pr: [52]
+decided-by: David
+tags: [agent-experience]
+---
+
+In the context of <where this applies>, facing <the problem or force>,
+we decided for <the option chosen> and neglected <the options not chosen>,
+to achieve <the benefit>, accepting <the cost or downside>.
+```
+
+- `date`, `title`, `adr` and `decided-by` are required. `date` matches the
+  file name.
+- `adr` lists one or more ADR numbers. If no ADR fits, add one to `adr/`
+  (copy the shape of an existing one) in the same pull request.
+- `plan` lists plans in `plans/` by file name, without `.md`. Optional.
+- `pr` is optional: leave it out before the PR has a number.
+- `decided-by` names the person who decided. When an agent chose and a
+  person accepted, say so.
+- `tags: [agent-experience]` marks choices that change how AI agents work
+  in this repository.
+- The statement needs all six parts, in order: *In the context of*,
+  *facing*, *we decided for*, *and neglected*, *to achieve*, *accepting*.
+
+Then run:
+
+```sh
+bin/decisions timeline    # rewrite TIMELINE.md
+bin/decisions check       # what CI checks
+```
+
+To change a past decision, don't edit its statement: add a new one that
+supersedes it, and update the ADR's status.
