@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""decisions: keep the decision log in docs/decisions/ whole.
+
+Every choice is a Y-statement, one file in docs/decisions/y/ named
+YYYY-MM-DD-slug.md, linked to one or more ADRs in docs/decisions/adr/ and to
+the plans in docs/decisions/plans/ it came from, and naming its contexts
+from docs/decisions/contexts.md. Gherkin features and scenarios tagged
+@adr-NNNN encode an ADR. TIMELINE.md lists it all and is written by this
+script.
+
+  bin/decisions timeline          write docs/decisions/TIMELINE.md
+  bin/decisions check             fail on a malformed statement, a broken
+                                  link or a stale TIMELINE.md
+  bin/decisions require-new BASE  fail unless the commits since BASE add a
+                                  Y-statement (the guard every PR runs), and
+                                  list the scenarios tagged with its ADRs
+  bin/decisions tests NNNN        list the scenarios tagged @adr-NNNN
+
+Only the standard library, so CI needs no setup to run it.
+"""
+
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(os.environ.get("DECISIONS_ROOT", "docs/decisions"))
+FEATURES = Path(os.environ.get("DECISIONS_FEATURES", "tests/features"))
+FIELDS = ("date", "title", "context", "adr", "plan", "pr", "decided-by", "tags", "reconstructed")
+REQUIRED = ("date", "title", "context", "adr", "decided-by")
+LISTS = ("context", "adr", "plan", "pr", "tags")
+# An ADR in one of these states should no longer have tests that encode it.
+RETIRED = ("superseded", "deprecated", "rejected")
+ADR_TAG = re.compile(r"@adr-(\S+)")
+KEYWORD = re.compile(r"^\s*(Feature|Rule|Scenario Outline|Scenario|Example|Scenario Template):\s*(.*)")
+# The six parts of a Y-statement, in the order they must appear.
+PARTS = ("In the context of", "facing", "we decided for", "and neglected", "to achieve", "accepting")
+NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9]+(-[a-z0-9]+)*\.md$")
+REPO_URL = "https://github.com/Sustenaut/data"
+
+
+def front_matter(path):
+    """The fields between the --- lines, and the text after them."""
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n") or "\n---\n" not in text[3:]:
+        raise ValueError("starts without front matter between --- lines")
+    head, body = text[4:].split("\n---\n", 1)
+    fields = {}
+    for number, line in enumerate(head.splitlines(), 2):
+        key, sep, value = line.partition(":")
+        if not sep:
+            raise ValueError(f"line {number}: expected `key: value`")
+        key, value = key.strip(), value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            fields[key] = [v.strip() for v in value[1:-1].split(",") if v.strip()]
+        else:
+            fields[key] = value
+    return fields, " ".join(body.split())
+
+
+def contexts():
+    """The contexts contexts.md lists, as `- `name`: what it covers` lines."""
+    path = ROOT / "contexts.md"
+    if not path.exists():
+        return {}
+    found = re.findall(r"^- `([a-z0-9-]+)`: (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
+    return dict(found)
+
+
+def adr_status(path):
+    try:
+        return front_matter(path)[0].get("status", "")
+    except ValueError:
+        return ""
+
+
+def scenarios():
+    """(feature file, scenario name, ADR numbers its tags or its feature's name), in file order."""
+    for path in sorted(FEATURES.glob("**/*.feature")):
+        pending, feature_tags, rule_tags = set(), set(), set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith("@"):
+                pending |= set(ADR_TAG.findall(stripped))
+                continue
+            keyword = KEYWORD.match(line)
+            if not keyword:
+                continue
+            kind, name = keyword.groups()
+            if kind == "Feature":
+                feature_tags = pending
+            elif kind == "Rule":
+                rule_tags = pending
+            else:
+                yield path, name, sorted(feature_tags | rule_tags | pending)
+            pending = set()
+
+
+def tagged(number):
+    return [(path, name) for path, name, adrs in scenarios() if number in adrs]
+
+
+def test_problems():
+    """Tags that name no ADR, or an ADR that no longer holds."""
+    found = []
+    for path, name, adrs in scenarios():
+        for number in adrs:
+            adr = find("adr", number) if re.fullmatch(r"\d{4}", number) else None
+            if not adr:
+                found.append(f"{path}: “{name}” is tagged @adr-{number}, which is not in {ROOT / 'adr'}")
+            elif adr_status(adr).startswith(RETIRED):
+                found.append(
+                    f"{path}: “{name}” is tagged @adr-{number}, which is {adr_status(adr)}: "
+                    "change the test, or tag it with the ADR that replaced it"
+                )
+    return found
+
+
+def heading(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return path.stem
+
+
+def find(folder, key):
+    """The file in folder that key names: an ADR number or a plan's stem."""
+    pattern = f"{key}-*.md" if folder == "adr" else f"{key}.md"
+    found = sorted((ROOT / folder).glob(pattern))
+    return found[0] if len(found) == 1 else None
+
+
+def problems(path, fields, body):
+    """What is wrong with one Y-statement."""
+    found = []
+    named = NAME.match(path.name)
+    if not named:
+        found.append("name it YYYY-MM-DD-slug.md, in lower case")
+    found += [f"`{key}` is missing" for key in REQUIRED if not fields.get(key)]
+    found += [f"`{key}` is not a field ({', '.join(FIELDS)})" for key in fields if key not in FIELDS]
+    if named and fields.get("date") and fields["date"] != named.group(1):
+        found.append(f"`date` {fields['date']} differs from the file name's")
+    found += [f"`{key}` must be a list: [a, b]" for key in LISTS if key in fields and not isinstance(fields[key], list)]
+    known = contexts()
+    found += [
+        f"context {name} is not in {ROOT / 'contexts.md'} ({', '.join(known) or 'none listed'})"
+        for name in fields.get("context") or []
+        if name not in known
+    ]
+    found += [
+        f"ADR {adr} is not in {ROOT / 'adr'}"
+        for adr in fields.get("adr") or []
+        if not re.fullmatch(r"\d{4}", adr) or not find("adr", adr)
+    ]
+    found += [f"plan {plan} is not in {ROOT / 'plans'}" for plan in fields.get("plan") or [] if not find("plans", plan)]
+    found += [f"PR {pr} is not a number" for pr in fields.get("pr") or [] if not pr.isdigit()]
+    at = 0
+    for part in PARTS:
+        at = body.find(part, at)
+        if at < 0:
+            found.append(f"the statement lacks “{part} …” (after the parts before it)")
+            break
+        at += len(part)
+    return found
+
+
+def statements():
+    """Every Y-statement, with its problems."""
+    for path in sorted((ROOT / "y").glob("*")):
+        try:
+            fields, body = front_matter(path)
+        except (ValueError, UnicodeDecodeError) as error:
+            yield path, {}, "", [str(error)]
+            continue
+        yield path, fields, body, problems(path, fields, body)
+
+
+def order(row):
+    path, fields, _ = row
+    prs = [int(n) for n in fields.get("pr", [])]
+    return (max(prs) if prs else 10**9, path.name)
+
+
+def timeline():
+    """TIMELINE.md's text: the statements by date, then by ADR."""
+    rows = [(p, f, b) for p, f, b, problems in statements() if not problems]
+    lines = [
+        "# Decision timeline",
+        "",
+        "<!-- Written by bin/decisions timeline from y/. Don't edit by hand. -->",
+        "",
+        "Every product choice, newest first, as a Y-statement. Each links to the",
+        "ADRs that expand on it and the plans it came from. Statements marked",
+        "*reconstructed* were written on 2026-12-03 from the pull requests, plans",
+        "and chat threads of the time. See [README.md](README.md) for the format.",
+        "",
+    ]
+    for date in sorted({f["date"] for _, f, _ in rows}, reverse=True):
+        lines += [f"## {date}", ""]
+        # Within a day, latest pull request first; a statement without one is newest.
+        day = sorted((r for r in rows if r[1]["date"] == date), key=order, reverse=True)
+        for path, fields, body in day:
+            links = [f"[ADR {a}](adr/{find('adr', a).name})" for a in fields["adr"]]
+            links += [f"[plan: {heading(find('plans', p))}](plans/{p}.md)" for p in fields.get("plan", [])]
+            links += [f"[#{n}]({REPO_URL}/pull/{n})" for n in fields.get("pr", [])]
+            notes = [f"decided by {fields['decided-by']}"]
+            notes += [f"[{c}](#context-{c})" for c in fields["context"]]
+            notes += [f"`{t}`" for t in fields.get("tags", [])]
+            if fields.get("reconstructed") == "true":
+                notes.append("*reconstructed*")
+            lines += [
+                f"### [{fields['title']}](y/{path.name})",
+                "",
+                body,
+                "",
+                f"{' · '.join(links)} — {', '.join(notes)}",
+                "",
+            ]
+    oldest = sorted(rows, key=lambda r: (r[1]["date"], r[0].name))
+    lines += ["## By context", ""]
+    for name, covers in contexts().items():
+        lines += [f'<a id="context-{name}"></a>', f"### {name}", "", f"{covers[:1].upper()}{covers[1:]}.", ""]
+        lines += [f"- {f['date']} [{f['title']}](y/{p.name})" for p, f, _ in oldest if name in f["context"]]
+        lines.append("")
+    lines += ["## By ADR", ""]
+    tests = list(scenarios())
+    for adr in sorted((ROOT / "adr").glob("[0-9][0-9][0-9][0-9]-*.md")):
+        number = adr.name[:4]
+        lines.append(f"- [ADR {number}: {heading(adr)}](adr/{adr.name})")
+        lines += [f"  - {f['date']} [{f['title']}](y/{p.name})" for p, f, _ in oldest if number in f["adr"]]
+        files = {}
+        for path, _, adrs in tests:
+            if number in adrs:
+                files[path] = files.get(path, 0) + 1
+        if files:
+            encoded = ", ".join(
+                f"[{p.name}]({os.path.relpath(p, ROOT)}) ({n} scenario{'s' * (n > 1)})" for p, n in files.items()
+            )
+            lines.append(f"  - *Tested by* {encoded}")
+    return "\n".join(lines) + "\n"
+
+
+def check():
+    failed = 0
+    for path, _, _, problems in statements():
+        for problem in problems:
+            print(f"{path}: {problem}", file=sys.stderr)
+            failed += 1
+    for problem in test_problems():
+        print(problem, file=sys.stderr)
+        failed += 1
+    target = ROOT / "TIMELINE.md"
+    if failed == 0 and (not target.exists() or target.read_text(encoding="utf-8") != timeline()):
+        print(f"{target} is out of date: run bin/decisions timeline", file=sys.stderr)
+        failed += 1
+    if failed:
+        print(f"decisions: {failed} problem(s); see {ROOT / 'README.md'}", file=sys.stderr)
+        return 1
+    print(f"decisions: {sum(1 for _ in statements())} statements, all valid; TIMELINE.md is current")
+    return 0
+
+
+def require_new(base):
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=A", f"{base}...HEAD", "--", str(ROOT / "y")],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
+    if not changed:
+        print(
+            "decisions: this pull request adds no Y-statement. Add one to "
+            f"{ROOT / 'y'}/ saying what you chose and why (see {ROOT / 'README.md'}), "
+            "then run bin/decisions timeline.",
+            file=sys.stderr,
+        )
+        return 1
+    print("decisions: new statements: " + ", ".join(changed))
+    for added in changed:
+        fields, _ = front_matter(Path(added))
+        for number in fields.get("adr") or []:
+            found = tagged(number)
+            print(f"\nADR {number}: {len(found)} scenario(s) encode it; check they still hold:")
+            for path, name in found:
+                print(f"  {path}: {name}")
+    return 0
+
+
+def main(argv):
+    if argv[:1] == ["timeline"] and len(argv) == 1:
+        problems = [f"{p}: {m}" for p, _, _, ms in statements() for m in ms]
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+            return 1
+        (ROOT / "TIMELINE.md").write_text(timeline(), encoding="utf-8")
+        return 0
+    if argv[:1] == ["check"] and len(argv) == 1:
+        return check()
+    if argv[:1] == ["require-new"] and len(argv) == 2:
+        return require_new(argv[1])
+    if argv[:1] == ["tests"] and len(argv) == 2:
+        for path, name in tagged(argv[1]):
+            print(f"{path}: {name}")
+        return 0
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

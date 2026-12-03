@@ -4,7 +4,7 @@
 PYTHON ?= python3
 VENV := .venv
 
-.PHONY: venv functional lint fmt check lock runtime-lock sync-check clean
+.PHONY: venv functional lint fmt check decisions lock runtime-lock sync-check clean
 
 venv: $(VENV)/.done
 
@@ -39,7 +39,13 @@ fmt: venv
 	$(VENV)/bin/ruff check --fix .
 	$(VENV)/bin/ruff format .
 
-check: sync-check functional ## Everything CI runs
+# The decision log (docs/decisions/): rewrite TIMELINE.md, then check every
+# statement as CI does.
+decisions:
+	bin/decisions timeline
+	bin/decisions check
+
+check: sync-check decisions functional ## Everything CI runs
 
 lock:
 	./pubrules lock

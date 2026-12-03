@@ -1,3 +1,4 @@
+@adr-0015 @adr-0007
 Feature: The go-auctions app's numbers
   The app at data.sustenaut.eu/go-auctions plots the merged auction
   results. EEX publishes one volume-weighted average price per auction,
@@ -117,6 +118,7 @@ Feature: The go-auctions app's numbers
     When the volume steps are made for a largest segment of 0.5 MWh
     Then the volume steps are "0, 1"
 
+  @adr-0006
   Scenario Outline: The page links the run that built the database
     When the run link is made for a database built by a run with <field> "<value>"
     Then the run link is "<link>"
@@ -188,6 +190,7 @@ Feature: The go-auctions app's numbers
     Then the app shows no error
     And the page's title is "French guarantees of origin auctions"
 
+  @adr-0004
   Scenario: The app says so when the store has no published database
     When the app is opened on an empty store
     Then the app shows the error "The auction results cannot be read: the database stage (auction-results-duckdb@1.1.0) has published nothing in"

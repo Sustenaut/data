@@ -1,3 +1,4 @@
+@adr-0003 @adr-0007
 Feature: Stage 5, database: every parsed file into the app's DuckDB
   The database stage puts every auction_results file into one DuckDB file, the
   one data.sustenaut.eu/go-auctions reads: the rows, every note the
@@ -49,6 +50,7 @@ Feature: Stage 5, database: every parsed file into the app's DuckDB
       | stage  | kind             | subject                    |
       | select | file_not_results | Resultats_encheres_20.xlsx |
 
+  @adr-0006
   Scenario: Gaps in the auction numbers and production months are noted
     Given the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
       """
@@ -71,6 +73,7 @@ Feature: Stage 5, database: every parsed file into the app's DuckDB
       | database | auction_number_gap       | eex-fr-go-2021-05-27..eex-fr-go-2021-07-29 |
       | database | production_month_missing | 2021-06                                    |
 
+  @adr-0006
   Scenario: An auction number used again is noted, unless the numbering starts over
     Given the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
       """
@@ -91,6 +94,7 @@ Feature: Stage 5, database: every parsed file into the app's DuckDB
       | kind                    | severity | subject           | message                                                                                                      |
       | auction_number_repeated | info     | auction number 27 | Auction number 27 is used by 2 auctions: eex-fr-go-2021-05-27 (2021-08-18), eex-fr-go-2021-07-27 (2021-10-20). |
 
+  @adr-0004
   Scenario: The same auction from two files fails the run
     Given the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
       """

@@ -1,3 +1,4 @@
+@adr-0006
 Feature: The run log and the notes
   Every stage writes a run log row when it starts and another when it ends,
   with what it ran and what came of each item. Notes for readers of the data

@@ -1,3 +1,4 @@
+@adr-0003 @adr-0004
 Feature: Stage 2, download: every file the page links to
   The download stage fetches each file the discover stage listed, one item
   per file, and stores it as fetched. An archive's files are stored too, each
@@ -78,6 +79,7 @@ Feature: Stage 2, download: every file the page links to
     And stderr mentions "download: latest.xlsx failed: HttpError: GET"
     And stderr mentions "answered 404"
 
+  @adr-0004
   Scenario: A busy server is asked again, and a file that keeps failing fails after three tries
     Given the environment sets "DATA_HTTP_RETRY_DELAY" to "0"
     And the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
@@ -100,6 +102,7 @@ Feature: Stage 2, download: every file the page links to
     And stderr mentions "/fileadmin/GO/down.xlsx answered 502 Bad Gateway after 3 tries"
     And stderr mentions "1 of 2 items failed: down.xlsx"
 
+  @adr-0017
   Scenario: A link to another site is not fetched
     Given the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
       """

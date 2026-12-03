@@ -28,7 +28,8 @@
   },
   "protect": {
     "checks": [
-      "ci / passed"
+      "ci / passed",
+      "decisions"
     ],
     "tags": false
   }

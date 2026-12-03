@@ -1,3 +1,4 @@
+@adr-0010
 Feature: Where a deploy goes
   deploy app and deploy ingest pipeline ask bin/deploy-environments where a
   run deploys to: live from main, and an environment from a pull request

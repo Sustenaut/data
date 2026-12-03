@@ -1,0 +1,26 @@
+# Fails a pull request that adds no Y-statement to docs/decisions/y/, or
+# leaves the decision log broken (bin/decisions; ADR 0001). No exemptions:
+# bots' pull requests need one too. pubrules.json's protect block makes
+# this check required, so it runs in the merge queue as well.
+name: decisions
+
+on:
+  pull_request:
+  merge_group:
+
+permissions: { contents: read }
+
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - name: Every statement is whole, and TIMELINE.md is current
+        run: bin/decisions check
+      - name: This change adds a Y-statement
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: bin/decisions require-new "$BASE"

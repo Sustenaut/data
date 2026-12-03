@@ -1,3 +1,4 @@
+@adr-0003 @adr-0005
 Feature: Stage 4, parse: each results file into canonical auction rows
   The parse stage reads each file the select stage kept, xlsx or csv, and
   writes it as auction_results rows: one per region and technology, with the
@@ -59,6 +60,7 @@ Feature: Stage 4, parse: each results file into canonical auction rows
       | eex-fr-go-2021-05-27 | 2021-08-18   | FR-BRE | solar      | 6225.0             | 6225.0               | 0.4                        | 28            |              |
       | eex-fr-go-2021-05-27 | 2021-08-18   | FR-GES | thermal    | 5246.0             | 0.0                  |                            | 28            |              |
 
+  @adr-0004
   Scenario Outline: A file that does not hold what is expected fails the run, saying where
     Given the "eex" service answers "GET /en/markets/energy-certificates/french-auctions-power" with 200 and:
       """
@@ -335,6 +337,7 @@ Feature: Stage 4, parse: each results file into canonical auction rows
     Then it succeeds
     And it prints "0 problems"
 
+  @adr-0017
   Scenario Outline: A corrections file must be a YAML file inside the working directory
     When I run "data corrections check <path>"
     Then the exit code is 2

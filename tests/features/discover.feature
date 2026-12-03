@@ -1,3 +1,4 @@
+@adr-0003 @adr-0004
 Feature: Stage 1, discover: the files the EEX page links to
   The discover stage reads the EEX French auctions page and lists every file
   it links to, with the section, title and publishing date the page gives

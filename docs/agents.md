@@ -36,6 +36,13 @@ conventions table.
   partial data.
 - **Bump a parser's version** whenever its output changes. Correct EEX's
   mistakes in [`corrections/`](../corrections/), never in code.
+- **Record the decision.** Every pull request adds a Y-statement to
+  [`docs/decisions/y/`](decisions/y/) for the choice it makes, linked to an
+  ADR (add one if none fits), then runs `make decisions`. CI fails without
+  one. Read the [timeline](decisions/TIMELINE.md) and the ADRs a change
+  touches before proposing an option they already rejected. Tag new
+  scenarios with the ADRs they encode (`@adr-NNNN`), and when a statement
+  changes an ADR, review the scenarios `bin/decisions tests NNNN` lists.
 - **Mark temporary code** `DEBUG(#N)` with an open issue that says when it
   goes. CI fails once that issue closes.
 - **Never edit what pubrules manages** ([`AGENTS.md`](../AGENTS.md), the CI workflows,
@@ -51,6 +58,7 @@ Before you push:
 ```sh
 make functional              # the whole suite, with coverage
 ./pubrules sync --check      # managed files in step, Gherkin rules
+make decisions               # your Y-statement, and TIMELINE.md
 bin/check-debug-markers --list
 ```
 
