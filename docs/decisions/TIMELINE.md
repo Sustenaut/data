@@ -7,6 +7,14 @@ ADRs that expand on it and the plans it came from. Statements marked
 *reconstructed* were written on 2026-12-03 from the pull requests, plans
 and chat threads of the time. See [README.md](README.md) for the format.
 
+## 2026-12-08
+
+### [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
+
+In the context of the team sign-in that guards data.sustenaut.eu, facing an access converger in release-state that refuses a permission no repository declares, we decided for an off-cluster deploy block here whose one `auth.permissions` need declares the role `data` on the team realm's sustenaut.eu client, after moving to pubrules 0.55.1, and neglected declaring it in auth on this site's behalf, to achieve one owner for the role, the repository whose site asks for it, accepting a larger pull request for the pubrules move.
+
+[ADR 0009](adr/0009-team-sign-in-and-secrets-outside-git.md) · [ADR 0002](adr/0002-build-on-the-pub-toolchain.md) · [#46](https://github.com/Sustenaut/data/pull/46) — decided by David, [security](#context-security), [process](#context-process)
+
 ## 2026-12-03
 
 ### [Record every decision as a Y-statement linked to ADRs](y/2026-12-03-decision-log.md)
@@ -370,6 +378,7 @@ Access, secrets, and what untrusted input can reach.
 - 2026-11-24 [Pin every action by commit, defer a mirror](y/2026-11-24-pin-actions-by-commit.md)
 - 2026-11-24 [Run CI on GitHub's runners once the repository is public](y/2026-11-24-public-repo-hosted-runners.md)
 - 2026-12-01 [Give Terraform only its own two values](y/2026-12-01-ci-values-for-terraform.md)
+- 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
 
 <a id="context-ci"></a>
 ### ci
@@ -413,6 +422,7 @@ How the team and its agents work: tooling, conventions, this log.
 - 2026-12-03 [Name each decision's contexts from a fixed list](y/2026-12-03-contexts-as-fields.md)
 - 2026-12-03 [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
 - 2026-12-03 [Record every decision as a Y-statement linked to ADRs](y/2026-12-03-decision-log.md)
+- 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
 
 ## By ADR
 
@@ -424,6 +434,7 @@ How the team and its agents work: tooling, conventions, this log.
   - *Tested by* [decisions.feature](../../tests/features/decisions.feature) (7 scenarios)
 - [ADR 0002: Build on the Sustenaut pub* toolchain](adr/0002-build-on-the-pub-toolchain.md)
   - 2026-11-22 [Build on the pub* toolchain](y/2026-11-22-build-on-pub-toolchain.md)
+  - 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
 - [ADR 0003: A staged ingest pipeline: generic runner, versioned parsers, stored outputs](adr/0003-staged-pipeline-with-versioned-parsers.md)
   - 2026-11-22 [Store outputs once by content hash](y/2026-11-22-content-addressed-store.md)
   - 2026-11-22 [Download everything, then select in a stage of its own](y/2026-11-22-download-all-then-select.md)
@@ -458,6 +469,7 @@ How the team and its agents work: tooling, conventions, this log.
   - 2026-11-23 [Secrets from Bitwarden, written to Secret Manager write-only](y/2026-11-23-secrets-through-bitwarden.md)
   - 2026-11-23 [Sign in with the team realm, not IAP](y/2026-11-23-team-sign-in.md)
   - 2026-12-01 [Give Terraform only its own two values](y/2026-12-01-ci-values-for-terraform.md)
+  - 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
 - [ADR 0010: Deploy environments chosen by pull-request label](adr/0010-deploy-environments-by-label.md)
   - 2026-11-24 [Deploy to staging and branch by pull-request label](y/2026-11-24-environments-by-label.md)
   - 2026-11-24 [One preview account; staging owns data, branch reads it](y/2026-11-24-one-preview-account.md)
