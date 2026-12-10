@@ -1,7 +1,7 @@
 # Decision contexts
 
 Each Y-statement names one or more of these in its `context:` field, so the
-log can be read by area rather than by wording. `bin/decisions check`
+log can be read by area rather than by wording. `./pubrules decisions check`
 rejects a context that isn't listed here; add one in the same pull request
 that first needs it.
 

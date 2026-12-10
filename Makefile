@@ -42,8 +42,8 @@ fmt: venv
 # The decision log (docs/decisions/): rewrite TIMELINE.md, then check every
 # statement as CI does.
 decisions:
-	bin/decisions timeline
-	bin/decisions check
+	./pubrules decisions timeline
+	./pubrules decisions check
 
 check: sync-check decisions functional ## Everything CI runs
 

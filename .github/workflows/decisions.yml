@@ -1,7 +1,9 @@
 # Fails a pull request that adds no Y-statement to docs/decisions/y/, or
-# leaves the decision log broken (bin/decisions; ADR 0001). No exemptions:
-# bots' pull requests need one too. pubrules.json's protect block makes
-# this check required, so it runs in the merge queue as well.
+# leaves the decision log broken (`pubrules decisions`; ADR 0001). The guard
+# judges the diff, not its author: a change that only moves versions passes on
+# the standing statement that covers dependency-bumps, and one line more needs
+# a statement of its own. pubrules.json's protect block makes this check
+# required, so it runs in the merge queue as well.
 name: decisions
 
 on:
@@ -13,14 +15,23 @@ permissions: { contents: read }
 jobs:
   decisions:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.14' }
+      - name: Install the pubrules tests/requirements.lock pins
+        run: |
+          python3 -m venv .pubrules
+          # Tried three times, then from the wheel mirror: a release download can time out.
+          tests/install-lock .pubrules/bin/pip
       - name: Every statement is whole, and TIMELINE.md is current
-        run: bin/decisions check
-      - name: This change adds a Y-statement
+        run: .pubrules/bin/pubrules decisions check
+      - name: This change adds a Y-statement, or only moves versions
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        run: bin/decisions require-new "$BASE"
+          # The version-only rule runs `pubrules sync`, which reads the releases it pins.
+          GH_TOKEN: ${{ github.token }}
+        run: .pubrules/bin/pubrules decisions require-new "$BASE"

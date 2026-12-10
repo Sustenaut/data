@@ -34,7 +34,18 @@
     "tags": false
   },
   "deploy": {
-    "providers": [{"distribution": "pubdeploy", "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.3/pubdeploy-0.14.3-py3-none-any.whl", "sha256": "5650785d7af6faceae25d763e696eed9d00220776e69caf706b9e2d45920a2b6"}, {"distribution": "pubsec", "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.5.1/pubsec-0.5.1-py3-none-any.whl", "sha256": "d0cbea0816df59e418357a4d69f3079b22d8f7804b231715c74a12de1504cd85"}],
+    "providers": [
+      {
+        "distribution": "pubdeploy",
+        "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.3/pubdeploy-0.14.3-py3-none-any.whl",
+        "sha256": "5650785d7af6faceae25d763e696eed9d00220776e69caf706b9e2d45920a2b6"
+      },
+      {
+        "distribution": "pubsec",
+        "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl",
+        "sha256": "637d5e508a067e6b0b21f9216fa421413ece6229a412e6c68e273aa20f852f7e"
+      }
+    ],
     "version": 2,
     "needs": [
       {
@@ -49,5 +60,24 @@
         ]
       }
     ]
+  },
+  "bitwarden": {
+    "version": 1,
+    "project": "Sustenaut",
+    "terraform": {
+      "dir": "infra",
+      "secrets": "map",
+      "names_from": "infra/app.tf"
+    },
+    "ci_values": {
+      "environment": "terraform",
+      "names": [
+        "data-oidc-client-secret",
+        "data-cookie-secret"
+      ]
+    }
+  },
+  "decisions": {
+    "intro": "Every product choice, newest first, as a Y-statement. Each links to the\nADRs that expand on it and the plans it came from. Statements marked\n*reconstructed* were written on 2026-12-03 from the pull requests, plans\nand chat threads of the time. See [README.md](README.md) for the format."
   }
 }

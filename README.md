@@ -30,5 +30,5 @@ Pick the page for what you do with this repository:
 | [`tests/`](tests/) | the Gherkin suite ([`features/`](tests/features/)) and its steps ([`steps/`](tests/steps/)) |
 | [`infra/`](infra/) | the Terraform for everything in Google Cloud |
 | [`.github/workflows/`](.github/workflows/) | CI, the deploys, and the ingest run by hand |
-| [`docs/decisions/`](docs/decisions/) | the decision log: a Y-statement per choice, the ADRs and the plans; every pull request adds a statement ([`bin/decisions`](bin/decisions)) |
+| [`docs/decisions/`](docs/decisions/) | the decision log: a Y-statement per choice, the ADRs and the plans; every pull request adds a statement, unless it only moves versions (`./pubrules decisions`) |
 | [`bin/data`](bin/data) | the command line: `data run`, `data output`, `data corrections check`, `data app` |
