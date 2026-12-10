@@ -1,11 +1,19 @@
 # Decision timeline
 
-<!-- Written by bin/decisions timeline from y/. Don't edit by hand. -->
+<!-- Written by `pubrules decisions timeline` from y/. Don't edit by hand. -->
 
 Every product choice, newest first, as a Y-statement. Each links to the
 ADRs that expand on it and the plans it came from. Statements marked
 *reconstructed* were written on 2026-12-03 from the pull requests, plans
 and chat threads of the time. See [README.md](README.md) for the format.
+
+## 2026-12-10
+
+### [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
+
+In the context of the decision guard that every pull request here passes, facing the pub* nightly's pull requests, which only move versions and pins and so could pass only with a statement written for each, we decided for pubrules' guard (`pubrules decisions`), which lets a pull request whose diff is only lockfiles, version and hash lines in pin files, files `pubrules sync` writes the same and `internal` or `security` change rows pass on this standing statement, and moved the log's checks there from `bin/decisions`, and neglected exempting the nightly's bot by author or amending ADR 0001's "no exemptions", to achieve a guard that judges what a change does, not who made it, with version moves recorded once, accepting that one line beyond a version, in any pull request, still needs a statement of its own.
+
+[ADR 0001](adr/0001-record-decisions-as-y-statements.md) · [ADR 0002](adr/0002-build-on-the-pub-toolchain.md) — decided by David, [ci](#context-ci), [process](#context-process), `agent-experience`, covers dependency-bumps
 
 ## 2026-12-08
 
@@ -394,6 +402,7 @@ The checks every pull request runs, and the runners.
 - 2026-11-24 [Enforce Python style with Ruff through pubrules](y/2026-11-24-python-standard-in-pubrules.md)
 - 2026-12-03 [Tag Gherkin scenarios with the ADRs they encode](y/2026-12-03-adr-tags-on-tests.md)
 - 2026-12-03 [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
+- 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
 
 <a id="context-docs"></a>
 ### docs
@@ -423,6 +432,7 @@ How the team and its agents work: tooling, conventions, this log.
 - 2026-12-03 [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
 - 2026-12-03 [Record every decision as a Y-statement linked to ADRs](y/2026-12-03-decision-log.md)
 - 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
+- 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
 
 ## By ADR
 
@@ -431,10 +441,11 @@ How the team and its agents work: tooling, conventions, this log.
   - 2026-12-03 [Name each decision's contexts from a fixed list](y/2026-12-03-contexts-as-fields.md)
   - 2026-12-03 [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
   - 2026-12-03 [Record every decision as a Y-statement linked to ADRs](y/2026-12-03-decision-log.md)
-  - *Tested by* [decisions.feature](../../tests/features/decisions.feature) (7 scenarios)
+  - 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
 - [ADR 0002: Build on the Sustenaut pub* toolchain](adr/0002-build-on-the-pub-toolchain.md)
   - 2026-11-22 [Build on the pub* toolchain](y/2026-11-22-build-on-pub-toolchain.md)
   - 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
+  - 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
 - [ADR 0003: A staged ingest pipeline: generic runner, versioned parsers, stored outputs](adr/0003-staged-pipeline-with-versioned-parsers.md)
   - 2026-11-22 [Store outputs once by content hash](y/2026-11-22-content-addressed-store.md)
   - 2026-11-22 [Download everything, then select in a stage of its own](y/2026-11-22-download-all-then-select.md)

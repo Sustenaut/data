@@ -42,7 +42,7 @@ conventions table.
   one. Read the [timeline](decisions/TIMELINE.md) and the ADRs a change
   touches before proposing an option they already rejected. Tag new
   scenarios with the ADRs they encode (`@adr-NNNN`), and when a statement
-  changes an ADR, review the scenarios `bin/decisions tests NNNN` lists.
+  changes an ADR, review the scenarios `./pubrules decisions tests NNNN` lists.
 - **Mark temporary code** `DEBUG(#N)` with an open issue that says when it
   goes. CI fails once that issue closes.
 - **Never edit what pubrules manages** ([`AGENTS.md`](../AGENTS.md), the CI workflows,

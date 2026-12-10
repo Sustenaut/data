@@ -10,7 +10,7 @@ linked to the ADRs that expand on it and the plans written before building.
 | [`adr/`](adr/) | architecture decision records in [MADR](https://adr.github.io/madr/) form, `NNNN-slug.md`: the context, options and consequences several statements share |
 | [`plans/`](plans/) | the implementation plans written before building |
 | [`contexts.md`](contexts.md) | the contexts a statement can name: `ingest`, `app`, `infra` and the rest |
-| [`TIMELINE.md`](TIMELINE.md) | all statements by date, then by ADR; written by [`bin/decisions`](../../bin/decisions), never by hand |
+| [`TIMELINE.md`](TIMELINE.md) | all statements by date, then by ADR; written by `./pubrules decisions timeline`, never by hand |
 
 Why this format: [ADR 0001](adr/0001-record-decisions-as-y-statements.md).
 Statements dated before 2026-12-03 were reconstructed afterwards from pull
@@ -18,8 +18,12 @@ requests, plans and chat threads, and are marked so.
 
 ## Add a decision with every pull request
 
-CI fails a pull request that adds no file to `y/` (no exemptions). Write one
-for the choice your change makes, even a small one:
+CI fails a pull request that adds no file to `y/`, whoever made it. Write
+one for the choice your change makes, even a small one. A pull request that
+only moves versions (lockfiles, pins, the files `pubrules sync` writes) needs
+none: the standing statement
+[`2026-12-10-dependency-bumps`](y/2026-12-10-dependency-bumps.md) covers it,
+and the check prints why each file passed.
 
 ```markdown
 ---
@@ -56,8 +60,8 @@ to achieve <the benefit>, accepting <the cost or downside>.
 Then run:
 
 ```sh
-bin/decisions timeline    # rewrite TIMELINE.md
-bin/decisions check       # what CI checks
+./pubrules decisions timeline    # rewrite TIMELINE.md
+./pubrules decisions check       # what CI checks
 ```
 
 To change a past decision, don't edit its statement: add a new one that
@@ -75,12 +79,12 @@ Feature: Stage 4, parse: each results file into canonical auction rows
   Scenario Outline: A corrections file must be a YAML file inside the working directory
 ```
 
-A scenario carries its feature's tags. `bin/decisions check` fails on a tag
+A scenario carries its feature's tags. `./pubrules decisions check` fails on a tag
 that names no ADR, or an ADR whose status is superseded, deprecated or
 rejected: change the test, or retag it with the ADR that replaced it. The
 timeline lists each ADR's features under *Tested by*, and the guard prints
 the scenarios tagged with each ADR a new statement links, as the tests to
-review. `bin/decisions tests 0005` lists them; `pytest -m adr-0005` (from
+review. `./pubrules decisions tests 0005` lists them; `pytest -m adr-0005` (from
 `tests/`) runs them.
 
 Tag with ADRs, not Y-statements: an ADR is the lasting rule a test checks,
