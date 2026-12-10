@@ -58,7 +58,7 @@ jobs:
     outputs:
       environments: ${{ steps.pick.outputs.environments }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: pick
         env:
           EVENT: ${{ github.event_name }}
@@ -91,7 +91,7 @@ jobs:
       SERVICE: ${{ matrix.environment.live && 'data-app' || format('data-app-{0}', matrix.environment.name) }}
       SITE: ${{ matrix.environment.live && 'data.sustenaut.eu' || format('data-{0}.sustenaut.eu', matrix.environment.name) }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.SHA }}
 
