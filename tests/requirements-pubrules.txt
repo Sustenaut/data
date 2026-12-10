@@ -19,4 +19,4 @@ pubrules==0.58.0
 ruff==0.17.6
 # deploy.providers' packages, whose need types `pubrules sync --check` reads:
 pubdeploy @ https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.3/pubdeploy-0.14.3-py3-none-any.whl
-pubsec @ https://github.com/Sustenaut/pubsec/releases/download/v0.5.1/pubsec-0.5.1-py3-none-any.whl
+pubsec @ https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl

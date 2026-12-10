@@ -49,7 +49,7 @@ provider() {
   fetch "$1" "$2" providers deploy.providers
   with+=(--with "$fetched")
 }
-provider https://github.com/Sustenaut/pubsec/releases/download/v0.5.1/pubsec-0.5.1-py3-none-any.whl d0cbea0816df59e418357a4d69f3079b22d8f7804b231715c74a12de1504cd85
+provider https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl 637d5e508a067e6b0b21f9216fa421413ece6229a412e6c68e273aa20f852f7e
 
 fetch https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.3/pubdeploy-0.14.3-py3-none-any.whl 5650785d7af6faceae25d763e696eed9d00220776e69caf706b9e2d45920a2b6 providers deploy.providers
 exec uvx --from "$fetched" ${with[@]+"${with[@]}"} pubdeploy "$@"

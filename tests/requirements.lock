@@ -1108,8 +1108,8 @@ pubint==0.27.1 \
     --hash=sha256:431ca321d9a0617b1c18bcf0e70ae54d84936ee918b724fff237afb1af1ddb6d
 pubrules==0.58.0 \
     --hash=sha256:6c707f2ff35046e353cb91116fa002e08f6f3f6588d3932bd690a07e8dd4eb0f
-pubsec @ https://github.com/Sustenaut/pubsec/releases/download/v0.5.1/pubsec-0.5.1-py3-none-any.whl \
-    --hash=sha256:d0cbea0816df59e418357a4d69f3079b22d8f7804b231715c74a12de1504cd85
+pubsec @ https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl \
+    --hash=sha256:637d5e508a067e6b0b21f9216fa421413ece6229a412e6c68e273aa20f852f7e
 pubtestrules==0.4.0 \
     --hash=sha256:1f08bd47ffd00780af0aadd21b588608e357d335c931e00f5f184dfbbd2c9143
 pyarrow==26.0.1 \
