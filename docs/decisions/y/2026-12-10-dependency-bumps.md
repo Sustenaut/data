@@ -3,6 +3,7 @@ date: 2026-12-10
 title: Let a pull request that only moves versions pass on one standing statement
 context: [ci, process]
 adr: [0001, 0002]
+pr: [48]
 decided-by: David
 covers: [dependency-bumps]
 tags: [agent-experience]
