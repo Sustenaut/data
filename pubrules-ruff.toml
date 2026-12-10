@@ -1,4 +1,4 @@
-# Managed by pubrules 0.55.1: `pubrules sync` rewrites this file, and
+# Managed by pubrules 0.57.2: `pubrules sync` rewrites this file, and
 # `pubrules sync --check` fails when it differs. It is the Python standard
 # every repository whose pubrules.json ci block gives a `lint` is held to:
 # pyproject.toml takes it in with

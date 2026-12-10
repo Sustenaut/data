@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by pubrules 0.55.1: `pubrules sync` rewrites this file, and
+# Managed by pubrules 0.57.2: `pubrules sync` rewrites this file, and
 # `pubrules sync --check` fails when it differs.
 #
 # Run this repository's pubrules: the version its managed files and
@@ -18,7 +18,7 @@
 set -euo pipefail
 
 if ! command -v uvx >/dev/null 2>&1; then
-  echo "pubrules: ./pubrules runs pubrules 0.55.1 with uv, which is not installed: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
+  echo "pubrules: ./pubrules runs pubrules 0.57.2 with uv, which is not installed: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
   exit 127
 fi
 
@@ -47,7 +47,7 @@ provider() {
   fetch "$1" "$2" providers deploy.providers
   with+=(--with "$fetched")
 }
-provider https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.3/pubdeploy-0.14.3-py3-none-any.whl 5650785d7af6faceae25d763e696eed9d00220776e69caf706b9e2d45920a2b6
-provider https://github.com/Sustenaut/pubsec/releases/download/v0.5.1/pubsec-0.5.1-py3-none-any.whl d0cbea0816df59e418357a4d69f3079b22d8f7804b231715c74a12de1504cd85
+provider https://github.com/Sustenaut/pubdeploy/releases/download/v0.18.0/pubdeploy-0.18.0-py3-none-any.whl a72b7acf12cff2c73d9460032d8d0f69c0fa43f12600b823ac5213f53014eca0
+provider https://github.com/Sustenaut/pubsec/releases/download/v0.7.0/pubsec-0.7.0-py3-none-any.whl f2a1aaa6e3aa5522cdc0730289511ff6d45a0e66d7ded657b405b54a025d327d
 
-exec uvx --from "pubrules==0.55.1" "${with[@]}" pubrules "$@"
+exec uvx --from "pubrules==0.57.2" "${with[@]}" pubrules "$@"
