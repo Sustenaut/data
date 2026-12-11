@@ -53,7 +53,7 @@ jobs:
     outputs:
       environments: ${{ steps.pick.outputs.environments }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: pick
         env:
           EVENT: ${{ github.event_name }}
@@ -87,11 +87,11 @@ jobs:
       IMAGE: europe-north1-docker.pkg.dev/sustenaut/data/${{ github.event_name == 'pull_request' && 'ingest-preview' || 'ingest' }}
       JOB: ${{ matrix.environment.live && 'data-ingest' || format('data-ingest-{0}', matrix.environment.name) }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.SHA }}
 
-      - uses: Sustenaut/pubhost/actions/docker-build@cd88da2277ef8772744e14c38df24b350ee2cacb # v0.2.0
+      - uses: Sustenaut/pubhost/actions/docker-build@66eda35540c3484caa18ba55129570674fb00ad7 # v0.4.0
         with:
           tags: ${{ env.IMAGE }}:${{ env.SHA }}
           scope: data-ingest
