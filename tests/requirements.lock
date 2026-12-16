@@ -1102,12 +1102,14 @@ protobuf==7.37.0 \
     --hash=sha256:b6d0f41c620fb91af78294a053783a49ae4c7a4a85d6aa64924cefe8af875441 \
     --hash=sha256:b711b8fea9ed92527a2239b1fc22b6f70a05ef1d58ff602d4698e35f10b271c7 \
     --hash=sha256:ede61b5c93df06bbb412067ea5b07cd150e1eddafe368a4434186947a4ae4522
+pubbase==0.1.0 \
+    --hash=sha256:cefeed4a8cf2f448a5d631f3b9d9a863d64692a28017c286ead8441541ccff90
 pubdeploy @ https://github.com/Sustenaut/pubdeploy/releases/download/v0.18.1/pubdeploy-0.18.1-py3-none-any.whl \
     --hash=sha256:29210a34ea571610b0137f56d42f9a856915154cd61ce17609b8182ae4282cf5
-pubint==0.27.4 \
-    --hash=sha256:a263080426e27d20cdab5dab37c53215843b616e842d4dff94b694e82a10df4d
-pubrules==0.59.0 \
-    --hash=sha256:3b4c6158c5bda81e118d7c5e55f303baae8a01ad56151cb3b2c6290f09667d14
+pubint==0.27.5 \
+    --hash=sha256:35aa4b078c52cdf5fe118eadd103d79891f5712823f299c60a906bc46036ba8f
+pubrules==0.61.1 \
+    --hash=sha256:175f746a28979b4aeefa988785f2f9808ef20a9e6362b91025770b730c8bc376
 pubsec @ https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl \
     --hash=sha256:637d5e508a067e6b0b21f9216fa421413ece6229a412e6c68e273aa20f852f7e
 pubtestrules==0.8.7 \
@@ -1466,12 +1468,12 @@ typing_extensions==4.16.0 \
 tzdata==2026.6 \
     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
-urllib3==2.8.0 \
-    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
-    --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
-uvicorn==0.57.0 \
-    --hash=sha256:b43db6f4fd31710c256e4f026f06c04a3a299e41941894a5ceba3b96c137e374 \
-    --hash=sha256:f5e31b22f98a13f276241bfc971f639e6fc97b7e34019d9056f99e9eeac3f276
+urllib3==2.8.1 \
+    --hash=sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435 \
+    --hash=sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95
+uvicorn==0.58.0 \
+    --hash=sha256:438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e \
+    --hash=sha256:fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f
 watchdog==7.1.1 \
     --hash=sha256:05e85c22dcd53f7152d1e03e785e241341d586b06a5115be7c0ea86436ccc1f6 \
     --hash=sha256:09c29980d0469b0fe25a3de78f7314e56b224ccdc9c97ab736508b3ceb8a6327 \
