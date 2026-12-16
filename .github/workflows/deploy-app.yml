@@ -95,7 +95,7 @@ jobs:
         with:
           ref: ${{ env.SHA }}
 
-      - uses: Sustenaut/pubhost/actions/docker-build@b20e4c3cbfcc92c94ae61d30a9afa576b9efc1c3 # v0.5.0
+      - uses: Sustenaut/pubhost/actions/docker-build@51bb361ab4fca81c22b99b8299fbbbf09bf8875f # v0.5.1
         with:
           tags: ${{ env.IMAGE }}:${{ env.SHA }}
           scope: data-app
