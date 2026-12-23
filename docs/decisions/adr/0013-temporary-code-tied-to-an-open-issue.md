@@ -46,7 +46,8 @@ in the long run").
   it a rule.
 - Good: the issue says what has to happen before the code can go.
 - Bad: a marker can outlive interest in its issue. #24's hang was never
-  caught again, so its marker and issue have stayed open since 2026-11-24.
+  caught again, so its marker stayed from 2026-11-24 until 2026-12-23, when
+  the code was removed and the issue closed.
 
 ## More Information
 
