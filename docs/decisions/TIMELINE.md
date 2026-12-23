@@ -7,6 +7,14 @@ ADRs that expand on it and the plans it came from. Statements marked
 *reconstructed* were written on 2026-12-03 from the pull requests, plans
 and chat threads of the time. See [README.md](README.md) for the format.
 
+## 2026-12-23
+
+### [Drop the debugging code for a CI hang that has not come back](y/2026-12-23-drop-the-hang-debug-code.md)
+
+In the context of the stacks-on-timeout code that issue #24 added to the test steps, facing 49 passing CI runs and no hang since 2026-11-24, we decided for removing the code and closing the issue, and neglected keeping both until the hang is caught, to achieve test steps that run programs through pubtest's own `run_program`, accepting that a hang which returns shows only a timeout until issue #24 is reopened and the code is restored from history.
+
+[ADR 0013](adr/0013-temporary-code-tied-to-an-open-issue.md) — decided by David, [ci](#context-ci), [process](#context-process), `agent-experience`
+
 ## 2026-12-10
 
 ### [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
@@ -403,6 +411,7 @@ The checks every pull request runs, and the runners.
 - 2026-12-03 [Tag Gherkin scenarios with the ADRs they encode](y/2026-12-03-adr-tags-on-tests.md)
 - 2026-12-03 [Require a new Y-statement on every pull request](y/2026-12-03-decision-guard.md)
 - 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
+- 2026-12-23 [Drop the debugging code for a CI hang that has not come back](y/2026-12-23-drop-the-hang-debug-code.md)
 
 <a id="context-docs"></a>
 ### docs
@@ -433,6 +442,7 @@ How the team and its agents work: tooling, conventions, this log.
 - 2026-12-03 [Record every decision as a Y-statement linked to ADRs](y/2026-12-03-decision-log.md)
 - 2026-12-08 [Declare the app's team permission in this repository](y/2026-12-08-declare-the-data-permission.md)
 - 2026-12-10 [Let a pull request that only moves versions pass on one standing statement](y/2026-12-10-dependency-bumps.md)
+- 2026-12-23 [Drop the debugging code for a CI hang that has not come back](y/2026-12-23-drop-the-hang-debug-code.md)
 
 ## By ADR
 
@@ -497,6 +507,7 @@ How the team and its agents work: tooling, conventions, this log.
   - 2026-11-24 [Link every name in the docs to where it is changed](y/2026-11-24-docs-link-to-change.md)
 - [ADR 0013: Temporary code is tied to an open issue](adr/0013-temporary-code-tied-to-an-open-issue.md)
   - 2026-11-24 [Tie temporary code to an open issue](y/2026-11-24-debug-markers.md)
+  - 2026-12-23 [Drop the debugging code for a CI hang that has not come back](y/2026-12-23-drop-the-hang-debug-code.md)
 - [ADR 0014: Python standards enforced by tools, shared through pubrules](adr/0014-python-standards-enforced-by-tools.md)
   - 2026-11-24 [Gate on mypy, report with ty, then choose](y/2026-11-24-mypy-gates-ty-reports.md)
   - 2026-11-24 [Enforce Python style with Ruff through pubrules](y/2026-11-24-python-standard-in-pubrules.md)
