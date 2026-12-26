@@ -11,3 +11,6 @@ __pycache__/
 
 # Terraform working files; infra/.terraform.lock.hcl is committed
 .terraform/
+
+# Python's coverage, run by hand.
+.coverage
